@@ -1,7 +1,7 @@
-# viai.mcp
+# mcp.viai
 
-[![Test](https://github.com/viai-editor/viai.mcp/actions/workflows/test.yml/badge.svg)](https://github.com/viai-editor/viai.mcp/actions/workflows/test.yml)
-[![Update doc/tags](https://github.com/viai-editor/viai.mcp/actions/workflows/update-doc-tags.yml/badge.svg)](https://github.com/viai-editor/viai.mcp/actions/workflows/update-doc-tags.yml)
+[![Test](https://github.com/viai-editor/mcp.viai/actions/workflows/test.yml/badge.svg)](https://github.com/viai-editor/mcp.viai/actions/workflows/test.yml)
+[![Update doc/tags](https://github.com/viai-editor/mcp.viai/actions/workflows/update-doc-tags.yml/badge.svg)](https://github.com/viai-editor/mcp.viai/actions/workflows/update-doc-tags.yml)
 [![ViAI 1.0.0050+](https://img.shields.io/badge/ViAI-1.0.0050%2B-06281A?logo=data:image/svg%2bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+VmlBSTwvdGl0bGU+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTUuNzAyIDMuNDg5TDE4Ljk3OSAzLjQ4OUwxOC45NzkgNy41NzRMMjQgNy41NzRMMjQgMjRMNS43MDIgMjRBNS43MDIgNS43MDIgMCAwIDEgMCAxOC4yOThMMCA5LjE5MUE1LjcwMiA1LjcwMiAwIDAgMSA1LjcwMiAzLjQ4OVpNOC45MzYgMjEuMTA2TDEyLjM0IDIxLjEwNkwxOC4yMTMgNy4wNjRMMTQuNTUzIDcuMDY0TDEwLjYzOCAxNy4xOTFMNi43MjMgNy4wNjRMMy4wNjQgNy4wNjRaTTE4Ljk3OSAyMS4xMDZMMjIuMDQzIDIxLjEwNkwyMi4wNDMgMTIuMjU1TDE4Ljk3OSAxMi4yNTVaTTE4Ljk3OSAwTDIyLjA0MyAwTDIyLjA0MyAzLjA2NEwxOC45NzkgMy4wNjRaTTIyLjcyMyAwTDI0IDBMMjQgMy4wNjRMMjIuNzIzIDMuMDY0WiIvPjwvc3ZnPgo=)](#requirements)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for ViAI
@@ -29,11 +29,11 @@ ViAI 1.0.0050 or later, which has the "mcp" channel mode.
 
 ## Setup
 
-Put viai.mcp on the `'runtimepath'` of your ViAI for `:help viaimcp` and
+Put mcp.viai on the `'runtimepath'` of your ViAI for `:help viaimcp` and
 `viaimcp#Command()`, with a plugin manager, vim-plug for instance:
 
 ```vim
-Plug 'viai-editor/viai.mcp'
+Plug 'viai-editor/mcp.viai'
 ```
 
 There is no `plugin/` directory in it, so ViAI runs none of it at startup.
@@ -45,7 +45,7 @@ ViAI.
 For Claude Code:
 
 ```sh
-claude mcp add viaimcp -- /path/to/viai.mcp/bin/viaimcp
+claude mcp add viaimcp -- /path/to/mcp.viai/bin/viaimcp
 ```
 
 The server is started with `--clean`, so the plugins of the user are not on
@@ -57,7 +57,7 @@ on it is run.  Get the value from your ViAI with your vimrc, on Unix:
 claude mcp add viaimcp \
     -e VIAIMCP_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
     -c 'call writefile([&rtp], "/dev/stdout")' -c 'qa!')" \
-    -- /path/to/viai.mcp/bin/viaimcp
+    -- /path/to/mcp.viai/bin/viaimcp
 ```
 
 `-es` reads no vimrc, thus `-u` names it.  After changing the plugins, run

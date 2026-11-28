@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   update-doc-tags:
-    if: github.repository == 'viai-editor/viai.mcp'
+    if: github.repository == 'viai-editor/mcp.viai'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
