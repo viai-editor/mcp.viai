@@ -29,8 +29,8 @@ ViAI 1.0.0050 or later, which has the "mcp" channel mode.
 
 ## Setup
 
-Put mcp.viai on the `'runtimepath'` of your ViAI for `:help viaimcp` and
-`viaimcp#Command()`, with a plugin manager, vim-plug for instance:
+Put mcp.viai on the `'runtimepath'` of your ViAI for `:help mcpviai` and
+`mcpviai#Command()`, with a plugin manager, vim-plug for instance:
 
 ```vim
 Plug 'viai-editor/mcp.viai'
@@ -38,33 +38,33 @@ Plug 'viai-editor/mcp.viai'
 
 There is no `plugin/` directory in it, so ViAI runs none of it at startup.
 
-The MCP client starts the server with `bin/viaimcp` (`bin\viaimcp.cmd` on
-MS-Windows).  It runs `viai` from `$PATH`; `$VIAIMCP_VIM` names another
+The MCP client starts the server with `bin/mcpviai` (`bin\mcpviai.cmd` on
+MS-Windows).  It runs `viai` from `$PATH`; `$MCPVIAI_VIM` names another
 ViAI.
 
 For Claude Code:
 
 ```sh
-claude mcp add viaimcp -- /path/to/mcp.viai/bin/viaimcp
+claude mcp add mcpviai -- /path/to/mcp.viai/bin/mcpviai
 ```
 
 The server is started with `--clean`, so the plugins of the user are not on
-`'runtimepath'`.  `$VIAIMCP_RUNTIMEPATH` gives the `'runtimepath'` to use,
+`'runtimepath'`.  `$MCPVIAI_RUNTIMEPATH` gives the `'runtimepath'` to use,
 for the help files of the plugins and the scripts imported by name; nothing
 on it is run.  Get the value from your ViAI with your vimrc, on Unix:
 
 ```sh
-claude mcp add viaimcp \
-    -e VIAIMCP_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
+claude mcp add mcpviai \
+    -e MCPVIAI_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
     -c 'call writefile([&rtp], "/dev/stdout")' -c 'qa!')" \
-    -- /path/to/mcp.viai/bin/viaimcp
+    -- /path/to/mcp.viai/bin/mcpviai
 ```
 
 `-es` reads no vimrc, thus `-u` names it.  After changing the plugins, run
-`claude mcp remove viaimcp` and the command again.  On other systems get the
+`claude mcp remove mcpviai` and the command again.  On other systems get the
 value with `:echo &rtp` in your ViAI.
 
-See `:help viaimcp` for the details.
+See `:help mcpviai` for the details.
 
 ## Tests
 
