@@ -70,7 +70,7 @@ jobs:
                       | .browser_download_url')
           echo "$url"
           curl -sSLo "$HOME/viai.zip" "$url"
-          unzip -q "$HOME/viai.zip" -d "$HOME/viai-win"
+          (cd "$HOME" && 7z x -y -oviai-win viai.zip > /dev/null)
           # viai-launcher holds a stub that looks for an installed copy.
           echo "VIMPROG=$(find "$HOME/viai-win" -name viai.exe \
               -not -path '*/viai-launcher/*' | head -n 1)" \
