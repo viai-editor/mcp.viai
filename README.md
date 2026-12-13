@@ -73,6 +73,11 @@ test/run
 VIMPROG=/path/to/viai test/run
 ```
 
+## Contributing
+
+Issue reports are welcome; pull requests from others generally are not,
+see [CONTRIBUTING](.github/CONTRIBUTING.md).
+
 ## License
 
 The Vim license, see `LICENSE`.
