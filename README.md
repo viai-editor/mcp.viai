@@ -29,40 +29,64 @@ ViAI 1.0.0050 or later, which has the "mcp" channel mode.
 
 ## Setup
 
-Put mcp.viai on the `'runtimepath'` of your ViAI for `:help mcpviai` and
-`mcpviai#Command()`, with a plugin manager, vim-plug for instance:
+ViAI comes with mcp.viai, in `$VIMRUNTIME/pack/dist/opt/mcp.viai`.
+
+### Registering the server
+
+The MCP client, such as Claude Code, starts the server: registering it with
+the client is the only step that is needed.  The command is `bin/mcpviai`
+(`bin\mcpviai.cmd` on MS-Windows).  It runs `viai` from `$PATH`;
+`$MCPVIAI_VIM` names another ViAI.
+
+For Claude Code on Unix, with the mcp.viai that comes with ViAI:
+
+```sh
+claude mcp add -s user mcpviai -- \
+    {runtime}/pack/dist/opt/mcp.viai/bin/mcpviai
+```
+
+`{runtime}` is the value of `$VIMRUNTIME`, which `:echo $VIMRUNTIME` shows
+in ViAI.  With `-s user` Claude Code uses the server in every directory,
+without it only in the current one.
+
+### Checking it
+
+`claude mcp list` shows whether Claude Code can connect to the server, and
+so does `/mcp` in Claude Code.
+
+### Using it
+
+Ask the AI tool about the ViAI help or a Vim script, and it uses the tools of
+the server when it needs them.
+
+### Help of your plugins
+
+The server is started with `--clean`, so the plugins of the user are not on
+`'runtimepath'`.  `$MCPVIAI_RUNTIMEPATH` gives the `'runtimepath'` to use,
+for the help files of the plugins and the scripts imported by name; nothing
+on it is run.  `mcpviai#Command()` returns the command that sets it to the
+`'runtimepath'` of the ViAI it is called in.  To register it for Claude Code,
+run in your ViAI:
+
+```vim
+:packadd mcp.viai
+:let cmd = mcpviai#Command()->map('shellescape(v:val, 1)')->join()
+:exe '!claude mcp add -s user mcpviai --' cmd
+```
+
+Run `claude mcp remove -s user mcpviai` first when the server is registered,
+and do it again after changing the plugins.
+
+### Reading the help
+
+To have `:help mcpviai` in ViAI, add `packadd! mcp.viai` to your vimrc, or
+install mcp.viai with a plugin manager, vim-plug for instance:
 
 ```vim
 Plug 'viai-editor/mcp.viai'
 ```
 
 There is no `plugin/` directory in it, so ViAI runs none of it at startup.
-
-The MCP client starts the server with `bin/mcpviai` (`bin\mcpviai.cmd` on
-MS-Windows).  It runs `viai` from `$PATH`; `$MCPVIAI_VIM` names another
-ViAI.
-
-For Claude Code:
-
-```sh
-claude mcp add mcpviai -- /path/to/mcp.viai/bin/mcpviai
-```
-
-The server is started with `--clean`, so the plugins of the user are not on
-`'runtimepath'`.  `$MCPVIAI_RUNTIMEPATH` gives the `'runtimepath'` to use,
-for the help files of the plugins and the scripts imported by name; nothing
-on it is run.  Get the value from your ViAI with your vimrc, on Unix:
-
-```sh
-claude mcp add mcpviai \
-    -e MCPVIAI_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
-    -c 'call writefile([&rtp], "/dev/stdout")' -c 'qa!')" \
-    -- /path/to/mcp.viai/bin/mcpviai
-```
-
-`-es` reads no vimrc, thus `-u` names it.  After changing the plugins, run
-`claude mcp remove mcpviai` and the command again.  On other systems get the
-value with `:echo &rtp` in your ViAI.
 
 See `:help mcpviai` for the details.
 
